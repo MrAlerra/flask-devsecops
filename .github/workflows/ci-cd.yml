@@ -70,3 +70,17 @@ jobs:
           echo "${{ secrets.VPS_KNOWN_HOSTS }}" > ~/.ssh/known_hosts
           ssh ${{ secrets.VPS_USER }}@${{ secrets.VPS_HOST }} "cd ~/stacks/flask-devsecops && docker compose pull && docker compose up -d"
       - run: curl -fsSL --retry 10 --retry-delay 3 --retry-all-errors -o /dev/null -w "%{http_code}\n" http://app.internet4all.es/health
+
+  dast:
+    needs: deploy
+    runs-on: ubuntu-latest
+    steps:
+      - run: |
+          mkdir -m 777 zap
+          docker run --rm -v "$PWD/zap:/zap/wrk:rw" ghcr.io/zaproxy/zaproxy:stable \
+            zap-baseline.py -t https://app.internet4all.es -r informe-zap.html -I
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: informe-zap
+          path: zap/informe-zap.html
