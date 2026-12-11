@@ -6,10 +6,31 @@ services:
     expose:
       - "5000"
 
+  db:
+    image: postgres:17-alpine
+    container_name: flask-db
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: tareas
+      POSTGRES_USER: flask
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - db_data:/var/lib/postgresql/data
+
+  adminer:
+    image: adminer:5
+    container_name: adminer
+    restart: unless-stopped
+    environment:
+      ADMINER_DEFAULT_SERVER: db
+
   caddy:
     image: caddy:2-alpine
     container_name: caddy
     restart: unless-stopped
+    environment:
+      ADMINER_USER: ${ADMINER_USER}
+      ADMINER_HASH: ${ADMINER_HASH}
     ports:
       - "80:80"
       - "443:443"
@@ -24,3 +45,4 @@ services:
 volumes:
   caddy_data:
   caddy_config:
+  db_data:

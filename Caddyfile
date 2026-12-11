@@ -14,3 +14,10 @@ app.internet4all.es {
 	}
 	reverse_proxy app:5000
 }
+
+adminer.internet4all.es {
+	basic_auth {
+		{$ADMINER_USER} {$ADMINER_HASH}
+	}
+	reverse_proxy adminer:8080
+}
