@@ -1,7 +1,6 @@
 services:
   app:
-    build: .
-    image: flask-devsecops:local
+    image: ghcr.io/mralerra/flask-devsecops:latest
     container_name: flask-app
     restart: unless-stopped
     expose:
