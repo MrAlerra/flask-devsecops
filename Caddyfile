@@ -1,0 +1,4 @@
+app.internet4all.es {
+encode gzip
+reverse_proxy app:5000
+}
